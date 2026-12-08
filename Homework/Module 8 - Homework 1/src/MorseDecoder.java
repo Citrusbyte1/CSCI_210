@@ -42,8 +42,8 @@ public class MorseDecoder {
 
         // From lab 1, part 2
         try {
-            Scanner file = new Scanner(new File("MorseCode.txt"));
-            morseTree = BinaryTree.readBinaryTree(file);    // <-- if your BinaryTree's readBinaryTree is called differently, change this line
+            Scanner file = new Scanner(new File("C:\\Users\\Brian\\Documents\\GitHub\\CSCI_210\\Homework\\Module 8 - Homework 1\\src\\MorseCode.txt\\"));
+            morseTree = BinaryTree.readBinaryTree(file);
             file.close();
         } catch (FileNotFoundException e) {
             IO.println("Unable to open MorseCode.txt: " + e.getMessage());
