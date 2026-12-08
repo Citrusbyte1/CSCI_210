@@ -8,15 +8,13 @@ import java.util.StringTokenizer;
  *   each word to a BinaryTree of Strings, then displays the size, the
  *   height, and the contents of the tree.</p>
  * @author Brian Nguyen
- * @version Lab 8, Project 1
+ * @version Lab 8, Extra Credit
  */
 
 public class PoemTree{
 
     public static void main(String[] args) {
-        String poem = "Autumn leaves drift down while quiet rivers carry "
-                    + "small golden boats toward distant misty harbors "
-                    + "where lanterns glow";
+        String poem = "I never sleep because sleep is the cousin of death";
 
         StringTokenizer tokenizer = new StringTokenizer(poem);
 
