@@ -20,6 +20,7 @@ public class PoemTree{
 
         StringTokenizer tokenizer = new StringTokenizer(poem);
 
+        // Make and empty tree of Strings
         BinaryTree<String> tree = new BinaryTree<>();
 
         while (tokenizer.hasMoreTokens()) {

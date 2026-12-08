@@ -2,9 +2,9 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 /**
- * </h2>BinaryTree.java - Exercise the methods in the BinaryTree class</h2>
+ * </h2>BinaryTree.java - Starting point for a Binary Tree class.</h2>
  * <p><b>Description:</b> Full description of BinaryTree class (from textbook) converted to
- *    a generic class.</p>
+ *    a generic class.  (Note: excludes contains and remove)</p>
  * <p><b>Public Wrapper methods</b></p>
  * <ul>
  *   <li>constructor()</li>
@@ -14,8 +14,13 @@ import java.util.Scanner;
  *   <li>void showPreorder()              - calls recursive version</li>
  *   <li>void showInorder()               - calls recursive version</li>
  *   <li>void showPostorder()             - calls recursive version</li>
- *   <li>void showTree()                  - calls recursive version</li>
  *   <li>ArrayList<E> toList()            - cheap replacement for an iterator</li>
+ *   <li>void showTree()                  - calls recursive version</li>
+ *   <li>readBinaryTree(Scanner)          - load a Binary Tree from a list of nodes in preorder from a file
+ *   <li>String decode(code)              - HOMEWORK 8: returns the letter for a string of dots and dashes</li>
+ *   <li>String encode(message)           - HOMEWORK 8 (extra credit): returns the Morse code for a message</li>
+ *   <li>int size()                       - LAB 8: returns the number of nodes in the tree</li>
+ *   <li>int height()                     - LAB 8: returns the height of the tree, counted in edges</li>
  * </ul>
  * <p><b>Helper methods</b> (private unless otherwise specified)</p>
  * <ul>
@@ -28,9 +33,12 @@ import java.util.Scanner;
  *   <li>makeDisplayList(Node *)          - recursive method to build an ArrayList of Strings</li>
  *   <li>addVerticalBarsAndPrint</li>     - refines the output from makeDisplayList and prints</li>
  *   <li>toList()                         - builds an ArrayList of values in the tree</li>
+ *   <li>findCode(Node *, letter, code)   - HOMEWORK 8 (extra credit): preorder search that builds the dots and dashes for a letter</li>
+ *   <li>int size(Node *)                 - LAB 8: recursive helper for size(), starting at any node</li>
+ *   <li>int height(Node *)               - LAB 8: recursive helper for height(), starting at any node</li>
  * </ul>
- * @author Chris Merrill
- * @version @Module 8, Demonstration
+ * @author Chris Merrill, with changes by Brian Nguyen
+ * @version Lab 8, Project 1 and Module 8, Homework 8
  */
 
 public class BinaryTree<E extends Comparable<E>> {
@@ -40,7 +48,7 @@ public class BinaryTree<E extends Comparable<E>> {
     private E deleteReturn;            // Return value from public delete
 
     /**
-     * Constructor just initialize root to null
+     * Constructor just initializes root to null
      */
     public BinaryTree() {                         // Constructor
         root = null;
@@ -64,7 +72,7 @@ public class BinaryTree<E extends Comparable<E>> {
         return addResult;
     }
 
-    /** <p>Recursive add method.</p>
+    /** Recursive add method.
      * @param tree The local root of the subtree
      * @param toAdd The object to be inserted
      * @return The new local root that now contains the inserted item
@@ -169,10 +177,10 @@ public class BinaryTree<E extends Comparable<E>> {
 
     //***************************************************
     // search determines if a value is present in       *
-    // the tree. If so, the method returns true.  vv    *
+    // the tree. If so, the method returns true.      *
     // Otherwise, it returns false.                     *
     //                                                  *
-    // Recursion is NOT used in this method, since      *
+    // Recursion is NOT used in this method, since    *
     // it just traverses the appropriate subtrees (not  *
     // the entire tree) and stops once value is found   *
     //***************************************************
@@ -204,7 +212,7 @@ public class BinaryTree<E extends Comparable<E>> {
 
     /**
      * <p>Recursive delete method.</p>
-     * <p>Postconditions: The item is not in the tree;
+     * <p>Postcondition: The item is not in the tree;
      *       deleteReturn is equal to the deleted item
      *       as it was stored in the tree or null
      *       if the item was not found.</p>
@@ -264,9 +272,8 @@ public class BinaryTree<E extends Comparable<E>> {
      * <p>Find the node that is the inorder predecessor and replace it
      * with its left child (if any).</p>
      * <p>Postcondition: The inorder predecessor is removed from the tree.</p>
-     * @param parent The parent of possible inorder
-     *        predecessor (ip)
-     * @return The data in the ip node
+     * @param parent The parent of possible inorder predecessor (ip)
+     * @return The data in the ip
      */
     private E findLargestChild(TreeNode<E> parent) {
         // If the right child has no right child, it is
@@ -328,6 +335,102 @@ public class BinaryTree<E extends Comparable<E>> {
             preOrderTraverse(node.left, depth + 1, sb);
             preOrderTraverse(node.right, depth + 1, sb);
         }
+    }
+
+    /**
+     * Method to read a binary tree in preorder sequence.
+     * @param reader The input file
+     * @return The binary tree
+     */
+    public static BinaryTree<String> readBinaryTree(Scanner reader) {
+        // Read a line and trim leading and trailing spaces.
+        String data = reader.nextLine().trim();
+        if (data.equals("null")) {
+            return null;
+        } else {
+            BinaryTree<String> leftTree = readBinaryTree(reader);
+            BinaryTree<String> rightTree = readBinaryTree(reader);
+            return new BinaryTree<>(data, leftTree, rightTree);
+        }
+    }
+
+    
+    /**
+     * Decodes the Morse code for one letter  using this tree. Starting at the
+     * root, each dot moves to the left child and each dash moves
+     * to the right child.
+     * @param code the Morse code for one letter, made up of dots and dashes
+     * @return the letter at the end of that path, or null if the code is
+     *         empty, has anything besides dots and dashes in it, or leads to
+     *         no letter
+     */
+    public String decode(String code) {
+
+        TreeNode<E> node = root;
+
+        // dot goes left, a dash goes right
+        for (int i = 0; i < code.length() && node != null; i++) {
+            char symbol = code.charAt(i);
+            if (symbol == '.') {
+                node = node.left;
+            } else if (symbol == '-') {
+                node = node.right;
+            } else {
+                return null;                            // niether dot or dash
+            }
+        }
+
+        // Falling off the tree, or never leaving the root means there is no letter
+        if (node == null || node == root) {
+            return null;
+        }
+
+        // Each node holds a line from the file so the letter is the first character
+        return String.valueOf(node.data.toString().charAt(0));
+    }
+
+    // ************************ SIZE AND HEIGHT METHODS (Lab 8) ************************
+
+    /**
+     * Counts the nodes in this tree.
+     * @return the number of nodes in the tree (0 if the tree is empty)
+     */
+    public int size() {
+        return size(root);
+    }
+
+    // Recursive helper, counts the nodes in the subtree headed by node
+    private int size(TreeNode<E> node) {
+
+        // Base case: no node, so nothing to count
+        if (node == null) {
+            return 0;
+        }
+
+        // Recursive case: this node, plus the nodes in its left and right subtrees
+        return 1 + size(node.left) + size(node.right);
+    }
+
+    /**
+     * Finds the height of this tree. The height counts edges,
+     * not nodes.
+     * @return the height of the tree (-1 if the tree is empty)
+     */
+    public int height() {
+        return height(root);
+    }
+
+    // Recursive helper: finds the height of the subtree headed by node
+    private int height(TreeNode<E> node) {
+
+        // Base case: an empty subtree is one level shorter than a leaf,
+        // so it has a height of -1
+        if (node == null) {
+            return -1;
+        }
+
+        // Recursive case: this node is one level above the taller of its two subtrees
+        return 1 + Math.max(height(node.left), height(node.right));
     }
 
     /**
@@ -456,24 +559,7 @@ public class BinaryTree<E extends Comparable<E>> {
         }
     }
 
-    /**
-     * Method to read a binary tree in preorder sequence.
-     * @param reader The input file
-     * @return The binary tree
-     */
-    public static BinaryTree<String> readBinaryTree(Scanner reader) {
-        // Read a line and trim leading and trailing spaces.
-        String data = reader.nextLine().trim();
-        if (data.equals("null")) {
-            return null;
-        } else {
-            BinaryTree<String> leftTree = readBinaryTree(reader);
-            BinaryTree<String> rightTree = readBinaryTree(reader);
-            return new BinaryTree<>(data, leftTree, rightTree);
-        }
-    }
-
-    // Inner Node class with two references to other nodes (left and right)
+    // Inner Node class with two references to other nodes (a left and a right)
     private static class TreeNode<E> {
 
         // The TreeNode class is used to build the tree.  It is internal to the BinaryTree
@@ -483,15 +569,15 @@ public class BinaryTree<E extends Comparable<E>> {
         TreeNode<E> right;
 
         // For creating leaves
-        TreeNode(E data1) {
-            this(data1, null, null);
+        TreeNode(E dataElement) {
+            this(dataElement, null, null);
         }
 
         // Full constructor
-        TreeNode(E data1, TreeNode<E> left1, TreeNode<E> right1) {
-            data = data1;
-            left = left1;
-            right = right1;
+        TreeNode(E dataElement, TreeNode<E> leftTree, TreeNode<E> rightTree) {
+            data = dataElement;
+            left = leftTree;
+            right = rightTree;
         }
     }
 }
