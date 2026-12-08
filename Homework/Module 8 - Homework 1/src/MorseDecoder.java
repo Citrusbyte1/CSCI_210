@@ -51,15 +51,14 @@ public class MorseDecoder {
         }
 
         // The message, and the same message written out by hand in Morse code
-        String original = "The quick brown fox jumps over the lazy dog";
-        String handEncoded = "- .... . / --.- ..- .. -.-. -.- / -... .-. --- .-- -. / "
+        String encoded = "- .... . / --.- ..- .. -.-. -.- / -... .-. --- .-- -. / "
                            + "..-. --- -..- / .--- ..- -- .--. ... / --- ...- . .-. / "
                            + "- .... . / .-.. .- --.. -.-- / -.. --- --.";
 
         // Decode the hand-encoded message using the tree
-        IO.println("Original message:    " + original);
-        IO.println("Hand-encoded:        " + handEncoded);
-        IO.println("Decoded by the tree: " + decodeMessage(morseTree, handEncoded));
+        // IO.println("Original message:    " + original);
+        IO.println("Hand-encoded:        " + encoded);
+        IO.println("Decoded by the tree: " + decodeMessage(morseTree, encoded));
         IO.println();
 
         // Extra credit:
