@@ -22,7 +22,7 @@ import java.util.NoSuchElementException;       // for "remove" exception
  * </ul>
  * <p>Place your new methods at the bottom of this class</p>
  * @author Brian Nguyen
- * @version Module 10, Homework 10
+ * @version Module 10, Homework 1
  */
 
 // AbstractQueue fills in some methods missing from this class, but are required by Queue
@@ -166,7 +166,7 @@ public class PriorityQueue<E> extends AbstractQueue<E> implements Queue<E> {
     //****************************** Methods Implemented for Homework **************************/
 
     /**
-     * Tells how many items are in the priority queue. The work is delegated to
+     * Tells how many items are in the priority queue. The work is assigned to
      * the underlying ArrayList, since every item in the queue is an element of it.
      * @return the number of items in the queue
      */
@@ -176,9 +176,8 @@ public class PriorityQueue<E> extends AbstractQueue<E> implements Queue<E> {
     }
 
     /**
-     * Provides an iterator over the items in the queue by delegating to the
-     * ArrayList's iterator. The items come out in the order they are stored in
-     * the heap, which is NOT necessarily sorted order.
+     * Provides an iterator over the items in the queue. The items come out in the
+     * order they are stored in the heap, not necessarily sorted order.
      * @return an iterator over the items in the heap, in heap order
      */
     @Override
@@ -187,8 +186,8 @@ public class PriorityQueue<E> extends AbstractQueue<E> implements Queue<E> {
     }
 
     /**
-     * Exchanges the items at two positions in the ArrayList. The offer and poll
-     * methods use it to move an item up or down the heap.
+     * Swaps the items at two different positions. Offer and poll
+     * use it to move an item up and down.
      * @param first the index of one of the items to exchange
      * @param second the index of the other item to exchange
      */
@@ -199,9 +198,8 @@ public class PriorityQueue<E> extends AbstractQueue<E> implements Queue<E> {
     }
 
     /**
-     * Looks at the item at the top of the heap (the one with the highest
-     * priority) without removing it. The top of the heap is always at index 0.
-     * @return the item at the top of the heap, or null if the queue is empty
+     * Looks at the item at the top of the heap, which is index 0.
+     * @return the item at the top of the heap, null if the queue is empty
      */
     @Override
     public E peek() {
@@ -212,9 +210,8 @@ public class PriorityQueue<E> extends AbstractQueue<E> implements Queue<E> {
     }
 
     /**
-     * Removes the item at the top of the heap (the one with the highest
-     * priority) and returns it, using the poll method to do the work. Unlike
-     * poll, this method reports an empty queue with an exception.
+     * Removes the item at the top of the heap and returns it, using the poll method.
+     * This method reports an empty queue.
      * @return the item that was at the top of the heap
      * @throws NoSuchElementException if the queue is empty
      */
