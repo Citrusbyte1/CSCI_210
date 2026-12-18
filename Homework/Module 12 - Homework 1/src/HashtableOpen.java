@@ -6,12 +6,9 @@ import java.util.Set;
 
 /**
  * Hash table implementation using open addressing.
- * <p>Changes for Homework 12: the put and remove methods are completed, the find
- * method counts the probes it makes (see resetProbes and getProbes), and the
- * toString methods of the table and of its Entry class are completed.</p>
  *
- * @author Koffman and Wolfgang, with changes by Brian Nguyen
- * @version Module 12, Homework 12
+ * @author Koffman and Wolfgang
+ * @version Module 12, Homework
  */
 public class HashtableOpen<K, V> extends AbstractMap<K, V> implements KWHashMap<K, V> {
     // Data Fields

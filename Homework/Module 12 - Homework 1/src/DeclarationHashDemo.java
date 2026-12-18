@@ -39,7 +39,7 @@ import java.util.StringTokenizer;
  * </ol>
  *
  * @author Brian Nguyen
- * @version Module 12, Homework 12
+ * @version Module 12, Homework 1
  */
 public class DeclarationHashDemo {
 
