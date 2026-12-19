@@ -18,7 +18,10 @@ public class HashtableOpen<K, V> extends AbstractMap<K, V> implements KWHashMap<
     private static final double LOAD_THRESHOLD = 0.75;
     private int numKeys;
     private int numDeletes;
-    private int numProbes;                 // total number of probes made by the find method
+
+    // total number of probes made by the find method
+    private int numProbes;
+
     private final Entry<K, V> DELETED = new Entry<>(null, null);
 
     @SuppressWarnings("unchecked")
@@ -89,22 +92,21 @@ public class HashtableOpen<K, V> extends AbstractMap<K, V> implements KWHashMap<
          * @return a String with the element's key and value
          */
         public String toString() {
+
             return "Key: " + key + ", Value: " + value;
         }
     }
 
-    /**
-     * Returns true if empty
-     */
+    // Returns true if empty
     @Override
     public boolean isEmpty() {
+
         return numKeys == 0;
     }
 
-    /**
-     * Resets the count of probes back to 0.
-     */
+    // Resets the count of probes
     public void resetProbes() {
+
         numProbes = 0;
     }
 
@@ -114,6 +116,7 @@ public class HashtableOpen<K, V> extends AbstractMap<K, V> implements KWHashMap<
      * @return the total number of probes
      */
     public int getProbes() {
+
         return numProbes;
     }
 
@@ -133,8 +136,10 @@ public class HashtableOpen<K, V> extends AbstractMap<K, V> implements KWHashMap<
         if (index < 0) {
             index += table.length; // Make it positive.
         }
+
         // The first index examined is a probe.
         numProbes++;
+
         // Increment index until an empty slot is reached
         // or the key is found.
         while ((table[index] != null)
@@ -144,6 +149,7 @@ public class HashtableOpen<K, V> extends AbstractMap<K, V> implements KWHashMap<
             if (index >= table.length) {
                 index = 0; // Wrap around.
             }
+
             // Every further index examined is another probe.
             numProbes++;
         }
@@ -193,25 +199,30 @@ public class HashtableOpen<K, V> extends AbstractMap<K, V> implements KWHashMap<
 
         // If an empty element was found, insert the new entry.
         if (table[index] == null) {
+
             table[index] = new Entry<>(key, value);
+
             numKeys++;
 
             // Check whether the table needs to be expanded. A deleted entry still
-            // takes up a slot as far as probing is concerned, so deleted entries
-            // are counted along with the keys. (Counting only the keys could let
-            // the table fill up with deleted entries, leaving no empty slot for
-            // find to stop at.)
+            // takes up a slot in probing, so deleted entries are counted along
+            // with the keys.
             double loadFactor = (double) (numKeys + numDeletes) / table.length;
+
             if (loadFactor >= LOAD_THRESHOLD) {
+
                 rehash();
             }
+            
             return null;
         }
 
         // The key was already in the table, so replace its value and
-        // return the old value. The number of keys doesn't change.
+        // return the old value, number of keys doesn't change.
         V oldValue = table[index].value;
+        
         table[index].value = value;
+        
         return oldValue;
     }
 
@@ -232,16 +243,21 @@ public class HashtableOpen<K, V> extends AbstractMap<K, V> implements KWHashMap<
         // Find the table element that contains the key, or an empty element.
         int index = find(key);
 
-        // An empty element means the key isn't in the table.
+        // An empty element = key isn't in the table.
         if (table[index] == null) {
+
             return null;
         }
 
         // The key was found, so save its value and mark the slot as deleted.
         V oldValue = table[index].value;
+        
         table[index] = DELETED;
+        
         numKeys--;
+        
         numDeletes++;
+        
         return oldValue;
     }
 
@@ -279,12 +295,16 @@ public class HashtableOpen<K, V> extends AbstractMap<K, V> implements KWHashMap<
 
         StringBuilder listing = new StringBuilder();
 
-        // Use the set iterator to visit every entry, one line per entry
+        // Use the set iterator to visit every entry
         Set<Map.Entry<K, V>> set = this.entrySet();
+        
         Iterator<Map.Entry<K, V>> iter = set.iterator();
+
         while (iter.hasNext()) {
+        
             listing.append(iter.next()).append("\n");      // uses the Entry's toString method
         }
+        
         return listing.toString();
     }
 
@@ -356,7 +376,7 @@ public class HashtableOpen<K, V> extends AbstractMap<K, V> implements KWHashMap<
             }
             table[indexOfLastReturned] = DELETED;
             numDeletes++;
-            numKeys--;        // ADDED (not in the original file): the entry is no longer a key in the table
+            numKeys--;
             indexOfLastReturned = -1;
         }
 
